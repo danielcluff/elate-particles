@@ -208,6 +208,12 @@ export class ParticleEffect {
     return this;
   }
 
+  /** Carry live particles along with a moving body (EffectSim.setCarry); null stops it. */
+  setCarry(v: XYZ | null): this {
+    this.#sim?.setCarry(v);
+    return this;
+  }
+
   teleport(): this {
     this.#sim?.teleport();
     return this;
@@ -515,6 +521,7 @@ export class ParticleWorld {
     const sim = reg.pool.pop() ?? new EffectSim(reg.template);
     this.#attachGpu(reg, sim);
     sim.setVelocity(null);
+    sim.setCarry(null);
     sim.spawnScale = 1;
     sim.transform.scale = opts.scale ?? 1;
     Object.assign(sim.params, reg.template.paramDefaults, opts.params);

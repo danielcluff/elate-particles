@@ -29,6 +29,11 @@ export interface RigEventContext {
   strength?: number;
   /** Extra values effect params can bind by name (beside signals and "strength"). */
   params?: Record<string, number>;
+  /**
+   * The velocity of what fired the event (a ship firing a weapon): the event's
+   * effects carry their particles along with it instead of leaving them behind.
+   */
+  carry?: XYZ;
 }
 
 /** Something the host does for a track (the rig owns neither the camera nor audio). */
@@ -84,6 +89,7 @@ export class RigInstance {
   #doc: RigDoc;
   #sockets = new Map<string, THREE.Object3D>();
   #attachments = new Map<string, LiveAttachment>();
+  #carry: XYZ | null = null;
   #lights = new Map<string, THREE.PointLight>();
   #signals = new Map<string, number>();
   #playing: boolean;
@@ -234,6 +240,7 @@ export class RigInstance {
       if (!live.handle || live.handle.released) {
         if (!this.#world.has(a.effect)) continue;
         live.handle = this.#world.spawn(a.effect, { position: this.#pos, rotation: this.#quat, scale, autoRelease: false, paused: !this.#playing, params: this.#params(a.params) });
+        if (this.#carry) live.handle.setCarry(this.#carry);
         continue;
       }
       // the simulation derives inherited velocity from the movement
@@ -243,6 +250,16 @@ export class RigInstance {
     }
     for (const [slug, light] of this.#lights) this.#applyLight(light, this.#doc.lights[slug]);
     this.#advance(dt);
+  }
+
+  /**
+   * Carry the attachments' live particles along with a moving body (the ship a
+   * weapon's rig belongs to); null stops it. Events take their own (RigEventContext.carry).
+   */
+  setCarry(v: XYZ | null): this {
+    this.#carry = v ? { x: v.x, y: v.y, z: v.z } : null;
+    for (const live of this.#attachments.values()) live.handle?.setCarry(v);
+    return this;
   }
 
   // -- events ----------------------------------------------------------------
@@ -347,6 +364,7 @@ export class RigInstance {
       params[name] = typeof b === "number" ? b : b === "strength" ? strength : (tl.ctx.params?.[b] ?? this.signal(b));
     const follow = !!track.follow && !!track.socket;
     const handle = this.#world.spawn(track.effect, { position: this.#pos, rotation: this.#quat, scale: (track.scale ?? 1) * this.#scale.x, params, autoRelease: !follow });
+    if (tl.ctx.carry) handle.setCarry(tl.ctx.carry);
     if (follow) tl.following.set(slug, handle);
   }
 

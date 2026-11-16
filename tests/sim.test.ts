@@ -245,3 +245,31 @@ describe("compile", () => {
     expect(tpl.emitters[0].colorLut).toHaveLength(256);
   });
 });
+
+describe("carry", () => {
+  it("moves live world-space particles with a carried velocity on top of their own", () => {
+    const doc = effectWith(emitter({ duration: 1, modules: [["spawn.burst", { time: 0, count: 1 }], ["init.lifetime", { lifetime: 100 }]] }));
+    const sim = new EffectSim(compileEffect(doc)).play();
+    sim.step(1 / 60);
+    const buf = sim.emitters[0].buf;
+    const x0 = buf.px[0];
+    sim.setCarry({ x: 10, y: 0, z: -5 });
+    run(sim, 1);
+    expect(buf.px[0] - x0).toBeCloseTo(10, 1);
+    sim.setCarry(null);
+    const x1 = buf.px[0];
+    run(sim, 1);
+    expect(buf.px[0]).toBeCloseTo(x1);
+  });
+
+  it("leaves local-space emitters to their effect's transform", () => {
+    const doc = effectWith(emitter({ duration: 1, space: "local", modules: [["spawn.burst", { time: 0, count: 1 }], ["init.lifetime", { lifetime: 100 }]] }));
+    const sim = new EffectSim(compileEffect(doc)).play();
+    sim.step(1 / 60);
+    const buf = sim.emitters[0].buf;
+    const x0 = buf.px[0];
+    sim.setCarry({ x: 10, y: 0, z: 0 });
+    run(sim, 1);
+    expect(buf.px[0]).toBeCloseTo(x0);
+  });
+});

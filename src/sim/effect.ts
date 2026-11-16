@@ -90,6 +90,20 @@ export class EffectSim implements EventSink {
     return this;
   }
 
+  /**
+   * Carries every live particle along with a moving body (a ship): world-space
+   * particles move by `v` on top of their own velocity, so an effect left at a
+   * muzzle travels with the ship instead of being left behind. null stops it.
+   */
+  setCarry(v: XYZ | null): this {
+    for (const e of this.emitters) {
+      e.carry[0] = v?.x ?? 0;
+      e.carry[1] = v?.y ?? 0;
+      e.carry[2] = v?.z ?? 0;
+    }
+    return this;
+  }
+
   /** Moves without interpolating spawns along the path (call after a jump). */
   teleport(): this {
     const t = this.transform;

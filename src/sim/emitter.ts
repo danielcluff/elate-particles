@@ -69,6 +69,12 @@ export class EmitterSim {
   /** LOD: false stops spawning (and drops queued events); set by the world each frame. */
   lodActive = true;
   /**
+   * A velocity every live world-space particle moves with on top of its own
+   * (the ship an effect rides with): set by EffectSim.setCarry. Local-space
+   * emitters already move with their effect.
+   */
+  readonly carry = new Float64Array(3);
+  /**
    * Bounds of live particles after the last step, simulation space:
    * [minX, minY, minZ, maxX, maxY, maxZ], plus the largest particle size and
    * speed². Meaningful only while buf.count > 0.
@@ -204,12 +210,14 @@ export class EmitterSim {
 
     // integrate, tracking bounds for culling on the way
     const { px, py, pz, vx, vy, vz, rot, spin, age, size } = buf;
+    const carried = tpl.space === "world";
+    const cx = carried ? this.carry[0] : 0, cy = carried ? this.carry[1] : 0, cz = carried ? this.carry[2] : 0;
     let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, ms = 0, mv = 0;
     for (let i = 0; i < count; i++) {
       const ux = vx[i], uy = vy[i], uz = vz[i];
-      const x = (px[i] += ux * dt);
-      const y = (py[i] += uy * dt);
-      const z = (pz[i] += uz * dt);
+      const x = (px[i] += (ux + cx) * dt);
+      const y = (py[i] += (uy + cy) * dt);
+      const z = (pz[i] += (uz + cz) * dt);
       rot[i] += spin[i] * dt;
       age[i] += dt;
       // Math.min/max compile to branch-free instructions: ~1.5 ns/particle here vs ~8 ns with if-compares
