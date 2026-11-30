@@ -9,10 +9,10 @@
 // - mode "emitter": one strip per lane through its particles in spawn order,
 //   which on the GPU is ring order (slot i → i + 1) up to the newest slot.
 
-import { If, Loop, bool, float, instanceIndex, length, max, min, normalize, select, storage, uint, vec3, vec4 } from "three/tsl";
+import { If, Loop, bool, float, instanceIndex, length, max, min, normalize, storage, uint, vec3, vec4 } from "three/tsl";
 import type * as THREE from "three/webgpu";
 import type { RibbonRendererDoc } from "../../core/types";
-import type { Node } from "../materials/common";
+import { select, type Node } from "../materials/common";
 import type { RibbonEndpoint, RibbonSource } from "../materials/ribbon";
 import { rotateQ, type LaneValues } from "./context";
 import { GpuKeySort, SORT_DEAD, sortKey } from "./sort";

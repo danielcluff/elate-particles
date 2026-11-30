@@ -32,7 +32,6 @@ import {
   instanceIndex,
   min,
   mix,
-  select,
   storage,
   uint,
   uintBitsToFloat,
@@ -47,7 +46,7 @@ import type { CompiledModule, EmitterTemplate, ResolvedSubEmitter } from "../../
 import type { EffectSim } from "../../sim/effect";
 import type { EmitterSim, GpuSpawnTarget } from "../../sim/emitter";
 import type { SortView } from "../batch";
-import { PARTICLE_ATTRIBUTES, type Node } from "../materials/common";
+import { PARTICLE_ATTRIBUTES, select, type Node } from "../materials/common";
 import { GpuBuildContext, LANE, LaneLayout, LaneValues, rotateQ, type FrameInfo, type GpuParticle } from "./context";
 import { getGpuModule } from "./modules";
 import { GpuSorter, type GpuKeySort } from "./sort";

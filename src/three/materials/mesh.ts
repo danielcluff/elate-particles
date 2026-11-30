@@ -3,10 +3,10 @@
 // position, size (× size over life), rotation and an orientation mode.
 
 import * as THREE from "three/webgpu";
-import { Fn, cos, cross, dot, hash, max, normalGeometry, normalLocal, normalize, positionGeometry, select, sin, texture, uv, varying, vec3, vec4 } from "three/tsl";
+import { Fn, cos, cross, dot, hash, max, normalGeometry, normalLocal, normalize, positionGeometry, sin, texture, uv, varying, vec3, vec4 } from "three/tsl";
 import type { MeshRendererDoc } from "../../core/types";
 import type { EmitterTemplate } from "../../sim/compile";
-import { applyBlend, overLife, particleAttributes, type MaterialOptions, type Node } from "./common";
+import { applyBlend, overLife, particleAttributes, select, type MaterialOptions, type Node } from "./common";
 
 /** Rodrigues rotation of `v` around unit axis `k` by `angle`. */
 function rotateAxis(v: Node, k: Node, angle: Node): Node {

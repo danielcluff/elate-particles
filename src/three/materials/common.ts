@@ -1,7 +1,7 @@
 // Pieces shared by the sprite, mesh and ribbon materials.
 
 import * as THREE from "three/webgpu";
-import { attribute, cameraFar, cameraNear, clamp, float, pow, smoothstep, texture, vec2, vec3, vec4, viewportLinearDepth } from "three/tsl";
+import { attribute, cameraFar, cameraNear, clamp, float, pow, select as tslSelect, smoothstep, texture, vec2, vec3, vec4, viewportLinearDepth } from "three/tsl";
 import type { EmitterTemplate } from "../../sim/compile";
 import type { BlendMode, RendererDoc, RendererType } from "../../core/types";
 import { LUT_SIZE } from "../../core/values";
@@ -9,6 +9,9 @@ import { LUT_SIZE } from "../../core/values";
 // TSL node types are loose in @types/three; keep them local.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Node = any;
+
+/** TSL `select` on plain Nodes: TypeScript 7 gives up on three's overloads (TS2590 "union type too complex"). */
+export const select = tslSelect as (cond: Node, ifTrue: Node, ifFalse: Node) => Node;
 
 /**
  * Per-particle instance layout for sprites and meshes: four interleaved vec4s.

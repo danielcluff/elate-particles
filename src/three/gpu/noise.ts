@@ -3,9 +3,9 @@
 // backends and an effect looks the same when switched to sim: "gpu".
 
 import * as THREE from "three/webgpu";
-import { Fn, floor, int, mix, select, storage, vec3 } from "three/tsl";
+import { Fn, floor, int, mix, storage, vec3 } from "three/tsl";
 import { PERM } from "../../sim/math";
-import type { Node } from "../materials/common";
+import { select, type Node } from "../materials/common";
 
 let permNode: Node | null = null;
 

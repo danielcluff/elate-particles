@@ -15,7 +15,6 @@ import {
   mod,
   modelViewMatrix,
   positionGeometry,
-  select,
   sin,
   smoothstep,
   texture,
@@ -28,7 +27,7 @@ import {
 } from "three/tsl";
 import type { SpriteRendererDoc } from "../../core/types";
 import type { EmitterTemplate } from "../../sim/compile";
-import { applyBlend, depthFades, overLife, particleAttributes, radialMask, whiteWithAlpha, type MaterialOptions, type Node } from "./common";
+import { applyBlend, depthFades, overLife, particleAttributes, radialMask, select, whiteWithAlpha, type MaterialOptions, type Node } from "./common";
 
 export function createSpriteMaterial(tpl: EmitterTemplate, r: SpriteRendererDoc, lut: THREE.DataTexture | null, opts: MaterialOptions): THREE.MeshBasicNodeMaterial {
   const material = new THREE.MeshBasicNodeMaterial();

@@ -2,11 +2,11 @@
 // CPU versions in src/modules. Spawn modules have none: spawning stays on the
 // CPU. Render modules have none: they are baked to LUTs for every backend.
 
-import { If, abs, clamp, cos, cross, dot, float, length, max, normalize, select, sin, sqrt, vec3, vec4 } from "three/tsl";
+import { If, abs, clamp, cos, cross, dot, float, length, max, normalize, sin, sqrt, vec3, vec4 } from "three/tsl";
 import { turbulenceField } from "./noise";
 import type { ColorValue, FloatValue, Vec3 } from "../../core/types";
 import { quatFromEulerDeg, isIdentityQuat } from "../../sim/math";
-import type { Node } from "../materials/common";
+import { select, type Node } from "../materials/common";
 import { rotateQ, type GpuBuildContext, type GpuParticle } from "./context";
 
 const DEG = Math.PI / 180;

@@ -19,7 +19,6 @@ import {
   floatBitsToUint,
   instanceIndex,
   localId,
-  select,
   storage,
   uint,
   vec3,
@@ -27,7 +26,7 @@ import {
   workgroupBarrier,
   workgroupId,
 } from "three/tsl";
-import type { Node } from "../materials/common";
+import { select, type Node } from "../materials/common";
 import { rotateQ, type LaneValues } from "./context";
 
 const WG = 64;

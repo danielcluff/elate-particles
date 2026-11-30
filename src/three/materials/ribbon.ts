@@ -5,10 +5,10 @@
 // ribbon, so every instance's ribbon shares one draw call.
 
 import * as THREE from "three/webgpu";
-import { abs, attribute, cameraProjectionMatrix, cross, length, modelViewMatrix, normalize, positionGeometry, select, texture, uv, varying, vec2, vec3, vec4 } from "three/tsl";
+import { abs, attribute, cameraProjectionMatrix, cross, length, modelViewMatrix, normalize, positionGeometry, texture, uv, varying, vec2, vec3, vec4 } from "three/tsl";
 import type { RibbonRendererDoc } from "../../core/types";
 import type { EmitterTemplate } from "../../sim/compile";
-import { applyBlend, depthFades, overLife, radialMask, whiteWithAlpha, type MaterialOptions, type Node } from "./common";
+import { applyBlend, depthFades, overLife, radialMask, select, whiteWithAlpha, type MaterialOptions, type Node } from "./common";
 
 /**
  * Per-segment instance layout: two endpoints × four vec4s.

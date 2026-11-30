@@ -23,7 +23,6 @@ import {
   modelViewMatrix,
   positionGeometry,
   pow,
-  select,
   sin,
   smoothstep,
   texture,
@@ -35,7 +34,7 @@ import {
   viewportLinearDepth,
 } from "three/tsl";
 import { LUT_SIZE } from "../../core/values";
-import { particleAttributes, type MaterialOptions, type Node } from "./common";
+import { particleAttributes, select, type MaterialOptions, type Node } from "./common";
 
 /** Table rows per member: colour-over-life, size-over-life, parameters. */
 export const GROUP_ROWS_PER_MEMBER = 3;
@@ -106,7 +105,8 @@ export function createGroupMaterial(name: string, table: THREE.DataTexture, rows
   const fFps: Node = floor(mod(opts.time.mul(p2.w).add(seed.mul(frames)), frames));
   const fRnd: Node = floor(seed.mul(frames));
   const frame: Node = select(mode.lessThan(1.5), fOver, select(mode.lessThan(2.5), fFps, fRnd));
-  const fb: Node = varying(vec4(mod(frame, cols), fbRows.sub(1).sub(floor(frame.div(cols))), cols, fbRows));
+  const fbFrame: Node = vec4(mod(frame, cols), fbRows.sub(1).sub(floor(frame.div(cols))), cols, fbRows);
+  const fb: Node = varying(fbFrame);
   const miV: Node = varying(mi);
   const viewZ: Node = varying(viewPos.z);
   const color: Node = varying(pD.mul(colorOL));

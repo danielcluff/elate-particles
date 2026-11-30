@@ -10,10 +10,10 @@
 // renderer.compute([...]) call: one compute pass, one submit per frame.
 
 import * as THREE from "three/webgpu";
-import { Fn, If, dot, float, instanceIndex, select, storage, uint, uniform } from "three/tsl";
+import { Fn, If, dot, float, instanceIndex, storage, uint, uniform } from "three/tsl";
 import type { SortMode } from "../../core/types";
 import type { SortView } from "../batch";
-import type { Node } from "../materials/common";
+import { select, type Node } from "../materials/common";
 
 const DEAD = 1e30;
 const PAD = 2e30;
